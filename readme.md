@@ -39,3 +39,4 @@ Une page web qui affiche une carte pour chaque forme (évolution) de Luffy. En c
 - 25/11/2026: Liaison du frond-end au back-end et commit via la branche Dev. Création de 'routes' dans le fichier app.tsx.
 - 26/11/2026: Création du dossier pages et des fichiers evolutionPage et HomePage.
 - 27/11/2026: Requête SQL "DELETE" dans le backend, création du dossier TYPE et du fichier luffytheque.ts pour typer toutes les pages via un import/export. Ajout d'un header dans app.tsx et d'un texte/lien ramenant à la HomePage. Ajout de CSS dans le HomePage.css.
+- 30/11/2026: Ajout d'un bouton "supprimer", ajout d'une notification via "react-toastify". Création d'un fichier evolutionPage.css.
