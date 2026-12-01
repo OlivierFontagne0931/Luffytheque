@@ -39,6 +39,7 @@ export default function EvolutionPage() {
       <h2>
         {luffytheque.nom} (n°{id})<button onClick={DeleteLuffytheque}>X</button>
       </h2>
+      <img src={luffytheque.image} alt={luffytheque.nom} />
       <p>{luffytheque.description}</p>
     </article>
   );

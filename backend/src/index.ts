@@ -7,6 +7,7 @@ config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use(express.json());
 
 const db = new Pool({
   host: process.env.PG_HOST,
@@ -22,14 +23,14 @@ app.get("/", (req, res) => {
 
 app.get("/luffyevolution", async (req, res) => {
   const { rows } = await db.query(
-    "SELECT id, nom, description FROM luffyevolution",
+    "SELECT id, nom, image, description FROM luffyevolution",
   );
   res.json(rows);
 });
 
 app.get("/luffyevolution/:id", async (req, res) => {
   const { rows } = await db.query(
-    "SELECT id, nom, description, image FROM luffyevolution WHERE id=$1",
+    "SELECT id, nom, image, description FROM luffyevolution WHERE id=$1",
     [Number(req.params.id)],
   );
   res.json(rows[0]);
@@ -40,6 +41,15 @@ app.delete("/luffyevolution/:id", async (req, res) => {
     Number(req.params.id),
   ]);
   res.json(rows[0]);
+});
+
+app.post("/luffyevolution", async (req, res) => {
+  const { rows } = await db.query(
+    `INSERT INTO luffyevolution (nom,description) VALUES ($1, $2)`,
+    [req.body.nom, req.body.description],
+  );
+
+  res.json(rows);
 });
 
 app.listen(PORT, () => {

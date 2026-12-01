@@ -1,0 +1,32 @@
+.App-header {
+  padding-bottom: 3rem;
+  color: white;
+}
+
+nav ul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0 1.25rem;
+}
+
+.liste {
+  list-style: none;
+  font-size: 4rem;
+}
+
+.bouton,
+.bouton-com {
+  border: 0.2rem solid #f5c518;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  color: white;
+}
+
+.footer {
+  padding-top: 3rem;
+  color: white;
+}
